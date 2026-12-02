@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Corcho y Cosecha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Corcho y Cosecha</a>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="contacto.html" class="active">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <a href="productos.html" class="icon-btn cart-btn" aria-label="Carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="search-bar" id="search-bar" hidden>
+      <div class="container">
+        <input type="search" id="search-input" placeholder="Buscar en Corcho y Cosecha...">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <img src="images/trabajadora2.jpg" alt="Artesano trabajando en su taller">
+      <div class="container page-banner-content">
+        <h1>Ponete en Contacto</h1>
+        <p>Ya sea una consulta sobre nuestros procesos artesanales o un pedido a medida, estamos para mantener el diálogo entre el oficio y quien lo disfruta.</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-form-card">
+          <h2>Enviá un Mensaje</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">Nombre Completo</label>
+                <input type="text" id="contact-name" name="name" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-field">
+                <label for="contact-email">Correo Electrónico</label>
+                <input type="email" id="contact-email" name="email" placeholder="hola@ejemplo.com" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Tu Mensaje</label>
+              <textarea id="contact-message" name="message" rows="6" placeholder="¿En qué te podemos ayudar?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar Consulta ▶</button>
+            <p class="form-feedback" id="contact-feedback" role="status"></p>
+          </form>
+        </div>
+
+        <aside class="contact-sidebar">
+          <div class="sidebar-card whatsapp-card">
+            <h3>Pedidos Directos</h3>
+            <p>Escribinos por WhatsApp para atención personalizada y consultas mayoristas.</p>
+            <a href="#" id="contact-whatsapp-link" class="icon-btn" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.04 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.86 11.86 0 0 0 5.63 1.43h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.14-3.36-8.43ZM12.04 21.4a9.6 9.6 0 0 1-4.9-1.34l-.35-.21-3.8 1 1.01-3.7-.23-.38a9.55 9.55 0 0 1-1.47-5.13c0-5.28 4.3-9.58 9.6-9.58 2.56 0 4.97 1 6.78 2.81a9.52 9.52 0 0 1 2.8 6.78c0 5.28-4.3 9.58-9.44 9.58Z"></path></svg>
+            </a>
+          </div>
+
+          <div class="sidebar-card info-card">
+            <div class="info-block">
+              <h4>El Taller</h4>
+              <address>
+                Calle de la Herencia 42,<br>
+                Barrio de los Artesanos,<br>
+                Córdoba, Argentina
+              </address>
+            </div>
+
+            <div class="info-block">
+              <h4>Horarios de Atención</h4>
+              <dl class="hours-list">
+                <div class="hours-row">
+                  <dt>Lun - Vie</dt>
+                  <dd>09:00 - 18:00</dd>
+                </div>
+                <div class="hours-row">
+                  <dt>Sábado</dt>
+                  <dd>10:00 - 16:00</dd>
+                </div>
+                <div class="hours-row">
+                  <dt>Domingo</dt>
+                  <dd>Con Reserva</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="info-block">
+              <h4>Datos de Contacto</h4>
+              <p><a href="mailto:hola@corchoycosecha.com">hola@corchoycosecha.com</a></p>
+              <p><a href="tel:+5493510000000">+54 9 351 000-0000</a></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <div class="map-wrapper">
+        <img src="images/mapa.jpg" alt="Mapa de ubicación en Córdoba">
+        <div class="map-callout">
+          <h3>Encontranos</h3>
+          <p>Ubicados en el corazón del barrio artesanal histórico, a pocos pasos de la costanera.</p>
+          <a href="[link removed]" target="_blank" rel="noopener">Cómo Llegar ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="logo">Corcho y Cosecha</p>
+        <p>© 2024 Corcho y Cosecha. Excelencia Artesanal.</p>
+      </div>
+
+      <nav class="footer-col">
+        <h3>Tienda</h3>
+        <ul>
+          <li><a href="productos.html">Todos los Productos</a></li>
+          <li><a href="productos.html">Sets de Regalo</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col">
+        <h3>Soporte</h3>
+        <ul>
+          <li><a href="contacto.html">Envíos y Devoluciones</a></li>
+          <li><a href="contacto.html">Contactanos</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="contacto.html">Política de Privacidad</a></li>
+          <li><a href="contacto.html">Términos de Servicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="productos-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
