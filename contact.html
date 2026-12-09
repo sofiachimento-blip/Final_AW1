@@ -15,8 +15,8 @@
       <nav class="main-nav">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="productos.html">Productos</a></li>
-          <li><a href="contacto.html" class="active">Contacto</a></li>
+          <li><a href="products.html">Productos</a></li>
+          <li><a href="contact.html" class="active">Contacto</a></li>
         </ul>
       </nav>
 
@@ -24,10 +24,10 @@
         <button type="button" class="icon-btn" id="search-toggle" aria-label="Buscar">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
-        <a href="productos.html" class="icon-btn cart-btn" aria-label="Carrito">
+        <button type="button" class="icon-btn cart-btn" id="cart-toggle" aria-label="Abrir carrito">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span class="cart-count" id="cart-count">0</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -122,11 +122,13 @@
 
     <section class="map-section">
       <div class="map-wrapper">
-        <img src="images/mapa.jpg" alt="Mapa de ubicación en Córdoba">
+        <iframe title="Ubicación en Córdoba"
+          src="https://www.google.com/maps?q=C%C3%B3rdoba%2C+Argentina&output=embed"
+          width="100%" height="420" style="border:0" loading="lazy"></iframe>
         <div class="map-callout">
           <h3>Encontranos</h3>
           <p>Ubicados en el corazón del barrio artesanal histórico, a pocos pasos de la costanera.</p>
-          <a href="[link removed]" target="_blank" rel="noopener">Cómo Llegar ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=C%C3%B3rdoba%2C+Argentina" target="_blank" rel="noopener">Cómo Llegar ↗</a>
         </div>
       </div>
     </section>
@@ -142,30 +144,29 @@
       <nav class="footer-col">
         <h3>Tienda</h3>
         <ul>
-          <li><a href="productos.html">Todos los Productos</a></li>
-          <li><a href="productos.html">Sets de Regalo</a></li>
+          <li><a href="products.html">Todos los Productos</a></li>
+          <li><a href="products.html">Sets de Regalo</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col">
         <h3>Soporte</h3>
         <ul>
-          <li><a href="contacto.html">Envíos y Devoluciones</a></li>
-          <li><a href="contacto.html">Contactanos</a></li>
+          <li><a href="shipping.html">Envíos y Devoluciones</a></li>
+          <li><a href="contact.html">Contactanos</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col">
         <h3>Legal</h3>
         <ul>
-          <li><a href="contacto.html">Política de Privacidad</a></li>
-          <li><a href="contacto.html">Términos de Servicio</a></li>
+          <li><a href="privacy.html">Política de Privacidad</a></li>
+          <li><a href="terms.html">Términos de Servicio</a></li>
         </ul>
       </nav>
     </div>
   </footer>
 
-  <script src="productos-data.js"></script>
-  <script src="script.js"></script>
+  <script type="module" src="script.mjs"></script>
 </body>
 </html>
