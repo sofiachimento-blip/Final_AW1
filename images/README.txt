@@ -1,19 +1,10 @@
-Coloca aca las fotos reales del cliente con estos nombres exactos
-(o cambia las rutas en los archivos .html / products-data.js):
+Las páginas usan las imágenes de esta carpeta. Los productos se configuran
+en ../data/products.json y sus rutas son relativas a la raíz del sitio.
 
-hero-bottle.jpg        - imagen de fondo del hero (home)
-artisan-hands.jpg      - foto de la sección "The Heritage We Carry"
-workshop.jpg           - foto del banner de Contact
-map.jpg                - captura/imagen del mapa de ubicación
+Imágenes de productos: product-cabernet.jpg, product-pecorino.jpg,
+product-miel.jpg, product-malbec.jpg, product-queso-de-cabra.jpg,
+product-jamon.jpg, product-cuenco.jpg, product-chardonnay.jpg,
+product-posavasos.jpg, product-queso-cremoso.jpg y product-salame.jpg.
 
-product-cabernet.jpg
-product-pecorino.jpg
-product-honey.jpg
-product-malbec.jpg
-product-goat-cheese.jpg
-product-prosciutto.jpg
-product-bowl.jpg
-product-chardonnay.jpg
-product-coasters.jpg
-product-brie.jpg
-product-salame.jpg
+Imágenes de contenido: banner-botella.jpg, trabajador.jpg,
+trabajadora2.jpg y mapa.jpg.
