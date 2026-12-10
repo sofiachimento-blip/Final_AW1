@@ -1,8 +1,8 @@
-import { buildWhatsAppLink, formatPrice } from "./utils.mjs";
+import { crearEnlaceWhatsApp, formatearPrecio } from "./utilidades.mjs";
 
 let products = [];
 
-function getCart() {
+function obtenerCarrito() {
   try {
     return JSON.parse(localStorage.getItem("corcho_cart") || "[]");
   } catch (error) {
@@ -11,58 +11,58 @@ function getCart() {
   }
 }
 
-function saveCart(cart) {
+function guardarCarrito(cart) {
   localStorage.setItem("corcho_cart", JSON.stringify(cart));
-  updateCartBadge();
-  renderCart();
+  actualizarIndicadorCarrito();
+  mostrarCarrito();
 }
 
-export function addToCart(id) {
-  const cart = getCart();
+export function agregarAlCarrito(id) {
+  const cart = obtenerCarrito();
   const item = cart.find((entry) => entry.id === id);
   if (item) {
     item.qty += 1;
   } else {
     cart.push({ id, qty: 1 });
   }
-  saveCart(cart);
+  guardarCarrito(cart);
 }
 
-function changeCartQuantity(id, change) {
-  const cart = getCart();
+function cambiarCantidadCarrito(id, change) {
+  const cart = obtenerCarrito();
   const item = cart.find((entry) => entry.id === id);
   if (!item) return;
   item.qty += change;
-  saveCart(item.qty > 0 ? cart : cart.filter((entry) => entry.id !== id));
+  guardarCarrito(item.qty > 0 ? cart : cart.filter((entry) => entry.id !== id));
 }
 
-function removeFromCart(id) {
-  saveCart(getCart().filter((entry) => entry.id !== id));
+function quitarDelCarrito(id) {
+  guardarCarrito(obtenerCarrito().filter((entry) => entry.id !== id));
 }
 
-function getCartCount() {
-  return getCart().reduce((sum, item) => sum + item.qty, 0);
+function obtenerCantidadCarrito() {
+  return obtenerCarrito().reduce((sum, item) => sum + item.qty, 0);
 }
 
-function updateCartBadge() {
+function actualizarIndicadorCarrito() {
   document.querySelectorAll("#cart-count").forEach((badge) => {
-    badge.textContent = getCartCount();
+    badge.textContent = obtenerCantidadCarrito();
   });
 }
 
-function cartMessage() {
-  const lines = getCart().map((item) => {
+function crearMensajeCarrito() {
+  const lines = obtenerCarrito().map((item) => {
     const product = products.find((entry) => entry.id === item.id);
-    return `- ${item.qty} x ${product.name} (${formatPrice(product.price * item.qty)})`;
+    return `- ${item.qty} x ${product.name} (${formatearPrecio(product.price * item.qty)})`;
   });
-  const total = getCart().reduce((sum, item) => {
+  const total = obtenerCarrito().reduce((sum, item) => {
     const product = products.find((entry) => entry.id === item.id);
     return sum + product.price * item.qty;
   }, 0);
-  return `Hola! Quisiera hacer este pedido:\n${lines.join("\n")}\nTotal: ${formatPrice(total)}`;
+  return `Hola! Quisiera hacer este pedido:\n${lines.join("\n")}\nTotal: ${formatearPrecio(total)}`;
 }
 
-function createCartPanel() {
+function crearPanelCarrito() {
   if (document.getElementById("cart-overlay")) return;
   const overlay = document.createElement("div");
   overlay.id = "cart-overlay";
@@ -80,27 +80,27 @@ function createCartPanel() {
   `;
   document.body.appendChild(overlay);
 
-  overlay.querySelector(".cart-close").addEventListener("click", closeCart);
+  overlay.querySelector(".cart-close").addEventListener("click", cerrarCarrito);
   overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) closeCart();
+    if (event.target === overlay) cerrarCarrito();
   });
-  document.getElementById("cart-toggle")?.addEventListener("click", openCart);
-  renderCart();
+  document.getElementById("cart-toggle")?.addEventListener("click", abrirCarrito);
+  mostrarCarrito();
 }
 
-function openCart() {
-  renderCart();
+function abrirCarrito() {
+  mostrarCarrito();
   document.getElementById("cart-overlay")?.classList.add("open");
 }
 
-function closeCart() {
+function cerrarCarrito() {
   document.getElementById("cart-overlay")?.classList.remove("open");
 }
 
-function renderCart() {
+function mostrarCarrito() {
   const container = document.getElementById("cart-items");
   if (!container) return;
-  const cart = getCart();
+  const cart = obtenerCarrito();
 
   if (cart.length === 0) {
     container.innerHTML = "<p>El carrito está vacío.</p>";
@@ -112,7 +112,7 @@ function renderCart() {
           <img src="${product.image}" alt="${product.name}">
           <div>
             <h3>${product.name}</h3>
-            <p>${formatPrice(product.price * item.qty)}</p>
+            <p>${formatearPrecio(product.price * item.qty)}</p>
           </div>
           <div class="cart-controls">
             <button type="button" data-cart-action="minus" data-product-id="${item.id}" aria-label="Restar">−</button>
@@ -128,9 +128,9 @@ function renderCart() {
   container.querySelectorAll("[data-cart-action]").forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.dataset.productId;
-      if (button.dataset.cartAction === "plus") changeCartQuantity(id, 1);
-      if (button.dataset.cartAction === "minus") changeCartQuantity(id, -1);
-      if (button.dataset.cartAction === "remove") removeFromCart(id);
+      if (button.dataset.cartAction === "plus") cambiarCantidadCarrito(id, 1);
+      if (button.dataset.cartAction === "minus") cambiarCantidadCarrito(id, -1);
+      if (button.dataset.cartAction === "remove") quitarDelCarrito(id);
     });
   });
 
@@ -138,14 +138,14 @@ function renderCart() {
     const product = products.find((entry) => entry.id === item.id);
     return sum + product.price * item.qty;
   }, 0);
-  document.getElementById("cart-total").textContent = formatPrice(total);
+  document.getElementById("cart-total").textContent = formatearPrecio(total);
   document.getElementById("cart-whatsapp").href = cart.length
-    ? buildWhatsAppLink(cartMessage())
+    ? crearEnlaceWhatsApp(crearMensajeCarrito())
     : "#";
 }
 
-export function setupCart(productList) {
+export function configurarCarrito(productList) {
   products = productList;
-  updateCartBadge();
-  createCartPanel();
+  actualizarIndicadorCarrito();
+  crearPanelCarrito();
 }

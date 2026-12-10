@@ -1,6 +1,6 @@
-import { buildWhatsAppLink } from "./utils.mjs";
+import { crearEnlaceWhatsApp } from "./utilidades.mjs";
 
-export function setupNewsletterForm() {
+export function configurarFormularioNovedades() {
   const form = document.getElementById("newsletter-form");
   const feedback = document.getElementById("newsletter-feedback");
   if (!form || !feedback) return;
@@ -19,7 +19,7 @@ export function setupNewsletterForm() {
   });
 }
 
-export function setupContactForm() {
+export function configurarFormularioContacto() {
   const form = document.getElementById("contact-form");
   const feedback = document.getElementById("contact-feedback");
   if (!form || !feedback) return;
@@ -36,7 +36,7 @@ export function setupContactForm() {
       return;
     }
 
-    window.open(buildWhatsAppLink(`Hola! Soy ${name} (${email}).\n${message}`), "_blank", "noopener");
+    window.open(crearEnlaceWhatsApp(`Hola! Soy ${name} (${email}).\n${message}`), "_blank", "noopener");
     feedback.textContent = "¡Gracias! Te redirigimos a WhatsApp para continuar la conversación.";
     feedback.classList.remove("form-feedback-error");
     form.reset();

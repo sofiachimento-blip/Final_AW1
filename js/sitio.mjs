@@ -1,14 +1,14 @@
-import { buildWhatsAppLink } from "./utils.mjs";
+import { crearEnlaceWhatsApp } from "./utilidades.mjs";
 
-export function setupGeneralWhatsAppLinks() {
-  const link = buildWhatsAppLink("Hola! Me gustaría hacer una consulta sobre sus productos.");
+export function configurarEnlacesWhatsApp() {
+  const link = crearEnlaceWhatsApp("Hola! Me gustaría hacer una consulta sobre sus productos.");
   ["whatsapp-float", "contact-whatsapp-link"].forEach((id) => {
     const element = document.getElementById(id);
     if (element) element.href = link;
   });
 }
 
-export function setupSearch() {
+export function configurarBusqueda() {
   const toggleBtn = document.getElementById("search-toggle");
   const searchBar = document.getElementById("search-bar");
   const searchInput = document.getElementById("search-input");

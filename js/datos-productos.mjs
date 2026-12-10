@@ -1,4 +1,4 @@
-export async function fetchProducts() {
+export async function cargarProductos() {
   const response = await fetch(new URL("../data/products.json", import.meta.url));
   if (!response.ok) {
     throw new Error(`No se pudieron cargar los productos (${response.status}).`);

@@ -1,7 +1,7 @@
-import { addToCart } from "./cart.mjs";
-import { formatPrice, normalize, buildWhatsAppLink } from "./utils.mjs";
+import { agregarAlCarrito } from "./carrito.mjs";
+import { formatearPrecio, normalizarTexto, crearEnlaceWhatsApp } from "./utilidades.mjs";
 
-function createProductCard(product) {
+function crearTarjetaProducto(product) {
   const article = document.createElement("article");
   article.className = "product-card";
   article.dataset.category = product.category;
@@ -16,7 +16,7 @@ function createProductCard(product) {
       <h3 class="product-name">${product.name}</h3>
       <p class="product-description">${product.description}</p>
       <div class="product-footer">
-        <span class="product-price">${formatPrice(product.price)}</span>
+        <span class="product-price">${formatearPrecio(product.price)}</span>
         <div class="product-actions">
           <a class="btn btn-whatsapp" target="_blank" rel="noopener">Pedir por WhatsApp</a>
           <button type="button" class="btn-cart">Agregar al carrito</button>
@@ -25,18 +25,18 @@ function createProductCard(product) {
     </div>
   `;
 
-  article.querySelector(".btn-whatsapp").href = buildWhatsAppLink(
-    `Hola! Quisiera consultar por: ${product.name} (${formatPrice(product.price)})`
+  article.querySelector(".btn-whatsapp").href = crearEnlaceWhatsApp(
+    `Hola! Quisiera consultar por: ${product.name} (${formatearPrecio(product.price)})`
   );
-  article.querySelector(".btn-cart").addEventListener("click", () => addToCart(product.id));
+  article.querySelector(".btn-cart").addEventListener("click", () => agregarAlCarrito(product.id));
   return article;
 }
 
-function renderProducts(products, containerId = "product-grid") {
+function mostrarProductos(products, containerId = "product-grid") {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = "";
-  products.forEach((product) => container.appendChild(createProductCard(product)));
+  products.forEach((product) => container.appendChild(crearTarjetaProducto(product)));
 
   const emptyState = document.getElementById("empty-state");
   if (emptyState) {
@@ -45,20 +45,20 @@ function renderProducts(products, containerId = "product-grid") {
   }
 }
 
-function applySearchFromURL(products) {
+function aplicarBusquedaDesdeURL(products) {
   const query = new URLSearchParams(location.search).get("q");
   if (!query) {
-    renderProducts(products);
+    mostrarProductos(products);
     return;
   }
-  const term = normalize(query);
+  const term = normalizarTexto(query);
   const results = products.filter((product) =>
-    normalize(`${product.name} ${product.description} ${product.category}`).includes(term)
+    normalizarTexto(`${product.name} ${product.description} ${product.category}`).includes(term)
   );
-  renderProducts(results);
+  mostrarProductos(results);
 }
 
-function setupFilterTabs(products) {
+function configurarFiltros(products) {
   const tabsContainer = document.getElementById("filter-tabs");
   if (!tabsContainer) return;
 
@@ -73,12 +73,12 @@ function setupFilterTabs(products) {
       const filteredProducts = button.dataset.category === "all"
         ? products
         : products.filter((product) => product.category === button.dataset.category);
-      renderProducts(filteredProducts);
+      mostrarProductos(filteredProducts);
     });
   });
 }
 
-export function showProductLoadError() {
+export function mostrarErrorCargaProductos() {
   const message = "No se pudieron cargar los productos. Probá recargar la página.";
   ["product-grid", "featured-products"].forEach((id) => {
     const container = document.getElementById(id);
@@ -86,8 +86,8 @@ export function showProductLoadError() {
   });
 }
 
-export function setupCatalog(products) {
-  renderProducts(products.filter((product) => product.featured), "featured-products");
-  if (document.getElementById("product-grid")) applySearchFromURL(products);
-  setupFilterTabs(products);
+export function configurarCatalogo(products) {
+  mostrarProductos(products.filter((product) => product.featured), "featured-products");
+  if (document.getElementById("product-grid")) aplicarBusquedaDesdeURL(products);
+  configurarFiltros(products);
 }
